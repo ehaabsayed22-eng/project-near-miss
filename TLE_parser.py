@@ -222,7 +222,7 @@ for i in range(0,SatQty):
             for k in range(0,len(np.array(stored_positions[i]))):
                 displacement = np.array(stored_positions[i][k])-np.array(stored_positions[j][k])
 
-                relative_distace_temp.append(np.linalg.norm(displacement[i]))
+                relative_distace_temp.append(np.linalg.norm(displacement))
                 if np.linalg.norm(displacement) < threshold_distance:
                     high_risk.append([i, j])
                     break
