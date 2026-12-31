@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite map, Project Near Miss</title>
+<meta name="description" content="Satellites, rocket bodies and debris around Earth. Click one to see its orbit.">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<a class="skip" href="#sat">Skip to search</a>
+<header class="site-head at-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#project">Project</a>
+      <a href="../data/index.html">Sample results</a>
+      <a href="../map/index.html" aria-current="page">Satellite map</a>
+      <a href="../model/index.html">Simulation</a>
+      <a href="../index.html#questions">Q&amp;A</a>
+      <a href="../index.html#about">About me</a>
+      <a class="button" href="../screen/index.html">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="map">
+  <canvas id="globe" aria-label="Earth with the satellites around it. Drag to turn it, scroll to zoom, click a satellite to see its orbit."></canvas>
+  <p id="tip" class="tip" hidden></p>
+  <p id="name-tag" class="tip name-tag" hidden></p>
+
+  <div class="side">
+    <div class="intro">
+      <h1>Satellite map</h1>
+      <p id="lede" class="small">Click a satellite to see its orbit.</p>
+    </div>
+    <div class="finder">
+      <label class="visually-hidden" for="sat">Satellite name or catalog number</label>
+      <input type="search" id="sat" role="combobox" aria-expanded="false" aria-controls="sat-list" aria-autocomplete="list" placeholder="Find a satellite, such as Hubble" spellcheck="false" autocomplete="off">
+      <ul id="sat-list" class="map-box" role="listbox" aria-label="Satellites" hidden></ul>
+    </div>
+    <details class="map-box legend" id="legend" open>
+      <summary>Colors</summary>
+      <div class="switch" role="group" aria-label="What the colors show">
+        <button type="button" data-colors="type" aria-pressed="true">Type</button>
+        <button type="button" data-colors="orbit" aria-pressed="false">Orbit</button>
+      </div>
+      <div id="groups"></div>
+    </details>
+  </div>
+
+  <section id="card" class="map-box card" aria-live="polite" hidden>
+    <button type="button" id="close" class="close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <h2 id="card-name"></h2>
+    <p id="card-kind" class="small muted"></p>
+    <dl id="card-facts"></dl>
+    <a id="card-link" class="button" href="../screen/index.html">Find close passes</a>
+  </section>
+
+  <div class="map-box clock">
+    <p id="time" class="num"></p>
+    <div class="switch" role="group" aria-label="Speed of time">
+      <button type="button" data-rate="0" aria-pressed="false">Pause</button>
+      <button type="button" data-rate="1" aria-pressed="true">Real time</button>
+      <button type="button" data-rate="60" aria-pressed="false">60×</button>
+      <button type="button" data-rate="600" aria-pressed="false">600×</button>
+    </div>
+    <button type="button" id="now" class="plain" hidden>Back to now</button>
+  </div>
+  <p id="problem" class="map-box problem" role="alert" hidden></p>
+</main>
+
+<script src="../stages/js/coastlines.js"></script>
+<script src="borders.js"></script>
+<script src="sgp4.js"></script>
+<script src="map.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

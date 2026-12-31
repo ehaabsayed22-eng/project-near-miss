@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Near Miss: satellite conjunction screening</title>
+<meta name="description" content="See which satellites and debris are predicted to pass close to a satellite over the next seven days.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Near Miss: satellite conjunction screening">
+<meta property="og:description" content="See which satellites and debris are predicted to pass close to a satellite over the next seven days.">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head at-top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-current="page">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#project">Project</a>
+      <a href="data/index.html">Sample results</a>
+      <a href="map/index.html">Satellite map</a>
+      <a href="model/index.html">Simulation</a>
+      <a href="#questions">Q&amp;A</a>
+      <a href="#about">About me</a>
+      <a class="button" href="screen/index.html">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="title">
+  <canvas id="swarm" tabindex="0" role="img" aria-label="Earth with real satellites and debris moving around it. Drag or use the arrow keys to turn it."></canvas>
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 id="title">See close passes before they happen</h1>
+      <p class="lede">Enter a satellite to see which objects are predicted to pass within 50&nbsp;km of it over the next seven days, and when.</p>
+      <form class="finder" action="screen/index.html" method="get" role="search">
+        <label for="satellite">Satellite name or catalog number</label>
+        <div class="finder-row">
+          <input type="search" id="satellite" name="satellite" placeholder="For example Landsat or 25544" autocomplete="off" spellcheck="false" required>
+          <button class="button" type="submit">Find close passes</button>
+        </div>
+        <p class="small muted" id="match" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="introduction" aria-labelledby="why">
+  <div class="wrap split" id="purpose">
+    <h2 id="why">Introduction</h2>
+    <div class="prose">
+      <p class="statement">Earth orbit is getting more crowded, and satellites often pass close to each other or to debris.</p>
+      <p>Objects in low orbit can meet at more than 10 km every second. At that speed, a piece of debris only 1 cm wide can disable a satellite. In 2009 two whole satellites, Iridium 33 and Cosmos 2251, collided and left more than 2,000 tracked pieces.</p>
+      <p>The purpose of this project is to predict close approaches up to seven days ahead, so that they can be studied before they happen.</p>
+      <canvas class="drawing" data-wire="pass" role="img" aria-label="Line drawing of a satellite and a used rocket stage passing close to each other above Earth"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="section explore" id="explore" aria-labelledby="explore-title">
+  <div class="wrap explore-in">
+      <h2 id="explore-title">What you can do here</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M4 60C22 56 50 38 66 8M6 14C28 20 54 40 64 64"/><circle cx="41" cy="37" r="15" stroke-dasharray="3 4.5"/><circle class="full" cx="35" cy="42.500" r="3"/><circle class="full" cx="46" cy="40.500" r="3"/></svg>
+          <div><h3>Find close passes</h3><p>Search for a satellite and see what is predicted to pass within 50&nbsp;km of it in the next seven days.</p><p><a href="screen/index.html">Open screening tool</a></p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="33" cy="33" r="27"/><path d="M33 6C18 14 18 52 33 60M33 6C44 12 48 24 47 36M6 33H46M10 19H56M10 47H38"/><path class="over" d="M45 41L66 50L56.500 54L52.500 64Z"/></svg>
+          <div><h3>Explore the satellite map</h3><p>See where satellites and debris are now, and click one to see its orbit.</p><p><a href="map/index.html">Open satellite map</a></p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M8.1 63.4A58 58 0 0 1 10.0 50.8M11.8 45.4A58 58 0 0 1 17.4 34.4M20.9 29.5A58 58 0 0 1 29.4 21.0M34.5 17.3A58 58 0 0 1 44.9 12.0M51.3 9.9A58 58 0 0 1 61.6 8.2"/><circle cx="8.0" cy="66.0" r="2.6"/><circle cx="10.8" cy="48.1" r="2.8"/><circle cx="19.1" cy="31.9" r="3"/><circle cx="31.9" cy="19.1" r="3.2"/><circle cx="48.1" cy="10.8" r="3.4"/><circle class="full" cx="66.0" cy="8.0" r="4.4"/></svg>
+          <div><h3>Follow the method</h3><p>Try all six steps yourself, from reading the orbit data to drawing the orbits.</p><p><a href="stages/index.html">Try the six steps</a></p></div>
+        </li>
+      </ul>
+      <canvas id="explore-earth" role="img" aria-label="Illustration of objects around Earth, with lines between those that are near each other. Five are followed in blue, and the nearest object to each is a red diamond"></canvas>
+  </div>
+</section>
+
+<section class="section" id="project" aria-labelledby="project-title">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="project-title">Project description</h2>
+      <div class="prose">
+        <p class="statement">Project Near Miss turns public orbit data into a short list of satellite pairs that may come too close.</p>
+        <p>It starts from a text file that describes each orbit. It follows the satellites for seven days and measures the distance between every pair whose altitudes come close.</p>
+        <p>Pairs with a calculated distance under 5&nbsp;km are marked as high risk, so they can be looked at first.</p>
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <ol>
+        <li><button type="button" data-step="0" aria-pressed="true">Parse</button><div><p>Read each satellite's name and the numbers that describe its orbit, such as tilt and shape, from a text file.</p><p><a href="stages/parse.html">Try the demo<span class="visually-hidden"> of Parse</span></a></p></div></li>
+        <li><button type="button" data-step="1" aria-pressed="false">Convert</button><div><p>Turn those numbers into a starting point: where the satellite is around Earth, how fast it moves and in which direction.</p><p><a href="stages/convert.html">Try the demo<span class="visually-hidden"> of Convert</span></a></p></div></li>
+        <li><button type="button" data-step="2" aria-pressed="false">Filter</button><div><p>Compare the altitude ranges of each pair. If they stay more than 50 km apart, the pair is skipped. The red bars are the satellites that stay.</p><p><a href="stages/filter.html">Try the demo<span class="visually-hidden"> of Filter</span></a></p></div></li>
+        <li><button type="button" data-step="3" aria-pressed="false">Propagate</button><div><p>Move each satellite forward for seven days in steps of 4.32 seconds. At every step, Earth's gravity bends its path a little more.</p><p><a href="stages/propagate.html">Try the demo<span class="visually-hidden"> of Propagate</span></a></p></div></li>
+        <li><button type="button" data-step="4" aria-pressed="false">Detect</button><div><p>At every step, measure the distance between the two satellites in a pair. If the calculated distance falls below 5&nbsp;km at any step, mark the pair as high risk.</p><p><a href="stages/detect.html">Try the demo<span class="visually-hidden"> of Detect</span></a></p></div></li>
+        <li><button type="button" data-step="5" aria-pressed="false">Visualize</button><div><p>Draw the orbits around Earth in 3D, to show where the paths come close to each other.</p><p><a href="stages/visualize.html">Try the demo<span class="visually-hidden"> of Visualize</span></a></p></div></li>
+      </ol>
+      <div class="views">
+        <div class="view" data-view="0"><svg viewBox="0 0 260 130" aria-hidden="true">
+          <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" style="fill:var(--emulsion)"><rect x="8" y="44" width="70" height="26" style="fill:var(--plate-deep)"/><rect x="90" y="44" width="78" height="26" style="fill:var(--plate-deep)"/><rect x="180" y="44" width="72" height="26" style="fill:var(--plate-deep)"/><text x="12" y="62">53.0000</text><text x="93" y="62">120.0000</text><text x="185" y="62">0012000</text></g>
+          <g fill="none" style="stroke:var(--muted)"><path d="M43 74v12M129 74v12M216 74v12"/></g>
+          <g font-family="Figtree, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="middle" style="fill:var(--muted)"><text x="43" y="101">inclination</text><text x="129" y="101">node</text><text x="213" y="101">eccentricity</text></g>
+        </svg></div>
+        <div class="view" data-view="1"><canvas id="step-convert" aria-hidden="true"></canvas></div>
+        <div class="view" data-view="2"><canvas id="step-filter" aria-hidden="true"></canvas></div>
+        <div class="view" data-view="3"><canvas id="step-propagate" aria-hidden="true"></canvas></div>
+        <div class="view" data-view="4"><svg viewBox="0 0 260 130" aria-hidden="true" fill="none">
+          <rect x="10" y="92" width="240" height="24" style="fill:var(--threshold-wash)"/><path d="M10 92H250" stroke-width="1.500" style="stroke:var(--threshold)"/><path d="M10 14C60 20 104 40 126 100Q130 110 134 100C156 40 200 20 250 14" stroke-width="1.750" style="stroke:var(--emulsion)"/><circle cx="130" cy="105" r="5" style="fill:var(--emulsion)"/>
+          <g font-family="Figtree, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.500" style="fill:var(--threshold)"><text x="16" y="86">threshold</text></g>
+        </svg></div>
+        <div class="view" data-view="5"><canvas id="step-visualize" aria-hidden="true"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results" aria-labelledby="found-title">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="found-title">Sample results</h2>
+      <div class="prose">
+        <p class="statement">Six real satellites, checked against each other for one week.</p>
+        <p>These are screenshots from Spyder, the program the calculation runs in. The orbit data is from 24 December 2026.</p>
+      </div>
+    </div>
+    <figure class="shot"><picture><source media="(max-width: 44rem)" srcset="data/spyder-data-small.png"><img src="data/spyder-data.png" width="2880" height="1252" alt="Spyder with the six satellites of the sample file on the left, and the calculated values on the right"></picture><figcaption><h3>The sample data</h3><p>The file with the six satellites, open next to the run.</p></figcaption></figure>
+    <figure class="shot row"><picture><source media="(max-width: 44rem)" srcset="data/spyder-matrix-small.png"><img src="data/spyder-matrix.png" width="1224" height="398" alt="A table in Spyder: blue ones mark the three pairs to compare, red zeros mark the pairs to skip"></picture><figcaption><h3>Which pairs to compare</h3><p>Each row and column is one satellite. A 1 means the two satellites fly at heights close enough that the pair gets checked. A 0 means the pair is skipped. The colors only follow the numbers: blue for 1, red for 0.</p></figcaption></figure>
+    <figure class="shot row"><picture><source media="(max-width: 44rem)" srcset="data/spyder-high-risk-small.png"><img src="data/spyder-high-risk.png" width="1224" height="98" alt="The list high_risk in Spyder with one entry, satellites 1 and 4"></picture><figcaption><h3>The <span class="high">high risk</span> pair</h3><p>Satellites 1 and 4 (counting from 0), TERRASAR-X and TANDEM-X, come within 5 km. They fly side by side on purpose.</p></figcaption></figure>
+    <figure class="shot row"><picture><source media="(max-width: 44rem)" srcset="data/spyder-levels-small.png"><img src="data/spyder-levels.png" width="1412" height="758" alt="A table in Spyder with the High and Low label of each close pass to LANDSAT 9"></picture><figcaption><h3>High and Low</h3><p>The live search goes further. It lists every pass and labels it High under 5 km or Low from 5 to 50 km. These are the closest passes to LANDSAT 9, found with SGP4, the standard model for this data.</p></figcaption></figure>
+    <p class="more-link"><a class="button quiet" href="data/index.html">See the full sample</a></p>
+  </div>
+</section>
+
+<section class="section tle-format" id="tle" aria-labelledby="tle-title">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="tle-title">How the TLE format works</h2>
+      <div class="prose">
+        <p class="statement">A two-line element set, or TLE, describes one orbit in a name and two lines of numbers.</p>
+        <p>Every value has a fixed place. Point at one, or tap it, to see what it means.</p>
+      </div>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="The element set of LANDSAT 9"><pre class="tle-lines"><span class="row">0 <button type="button" data-f="1">LANDSAT 9</button></span>
+<span class="row">1 <button type="button" data-f="2">49260</button>U <button type="button" data-f="3">21088A</button>   <button type="button" data-f="4">26357.17565254</button>  .00000106  00000-0  <button type="button" data-f="5">33518-4</button> 0  9999</span>
+<span class="row">2 49260  <button type="button" data-f="6">98.2083</button>  <button type="button" data-f="7">64.8462</button> <button type="button" data-f="8">0001195</button> <button type="button" data-f="9">103.0026</button> <button type="button" data-f="10">257.1306</button> <button type="button" data-f="11">14.57114714</button>278524</span></pre></div>
+    <canvas class="tle-orbit" data-wire="orbit" role="img" aria-label="Line drawing of the orbit these values describe. The selected value is marked in yellow"></canvas>
+    <div class="tle-detail" aria-live="polite">
+      <div data-d="1"><p class="value num">LANDSAT 9</p><div><h3>Name</h3><p>The satellite.</p></div></div>
+      <div data-d="2"><p class="value num">49260</p><div><h3>Catalog number</h3><p>Its number in the public catalog.</p></div></div>
+      <div data-d="3"><p class="value num">2021, number 88</p><div><h3>Launch</h3><p>The year, the launch of that year, and the piece.</p></div></div>
+      <div data-d="4"><p class="value num">23 Dec 2026, 04:12:56 UTC</p><div><h3>Epoch</h3><p>The moment these values describe: year 26, day 357.</p></div></div>
+      <div data-d="5"><p class="value num">0.000034</p><div><h3>Drag term</h3><p>How strongly thin air slows it down.</p></div></div>
+      <div data-d="6" class="on"><p class="value num">98.2°</p><div><h3>Inclination</h3><p>The tilt of the orbit from the equator.</p></div></div>
+      <div data-d="7"><p class="value num">64.8°</p><div><h3>Ascending node</h3><p>Where the orbit crosses the equator going north.</p></div></div>
+      <div data-d="8"><p class="value num">0.0001195</p><div><h3>Eccentricity</h3><p>How stretched the orbit is. Zero is a circle.</p></div></div>
+      <div data-d="9"><p class="value num">103.0°</p><div><h3>Argument of perigee</h3><p>Where the lowest point of the orbit is.</p></div></div>
+      <div data-d="10"><p class="value num">257.1°</p><div><h3>Mean anomaly</h3><p>Where the satellite is along its orbit at the epoch.</p></div></div>
+      <div data-d="11"><p class="value num">14.57</p><div><h3>Mean motion</h3><p>How many orbits it completes in a day.</p></div></div>
+    </div>
+    <p class="more-link"><a class="button quiet" href="stages/parse.html">Try it with your own TLE</a></p>
+  </div>
+</section>
+
+<section class="section" id="live" aria-labelledby="live-title">
+  <div class="wrap split">
+    <div><h2 id="live-title">Live search</h2></div>
+    <canvas class="drawing" data-wire="lookout" role="img" aria-label="Line drawing of a satellite looking down at Earth"></canvas>
+    <div class="prose">
+      <p class="statement">Check a satellite against active satellites, rocket bodies and debris.</p>
+      <p>The site fetches the newest orbit data from CelesTrak and lists the objects predicted to pass within 50 km. These results use SGP4, the standard model for this data.</p>
+      <p><a class="button" href="screen/index.html">Open screening tool</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="code" aria-labelledby="code-title">
+  <div class="wrap split">
+    <h2 id="code-title">Python code</h2>
+    <div class="prose">
+      <p class="math formula"><span class="nowrap"><i>a</i> = −<i>μ</i><i>r</i> / |<i>r</i>|<sup>3</sup> + <i>a</i><sub>J2</sub></span></p>
+      <p>The method is written in Python. It reads the orbit data, sets aside pairs that cannot meet, and moves the other satellites forward in steps of 4.32 seconds.</p>
+      <p>At each step it works out the pull of gravity, including the bulge of Earth at the equator. Then it measures every distance and flags the pairs under 5 km.</p>
+      <p><a class="button quiet" href="https://github.com/ehaabsayed22-eng/project-near-miss">Read the code on GitHub</a></p>
+    </div>
+    <canvas class="drawing pulls" data-wire="gravity" role="img" aria-label="Line drawing of a satellite in orbit with two arrows: the pull toward the center of Earth, and the smaller pull of the bulge at the equator"></canvas>
+  </div>
+</section>
+
+<section class="section example" id="simulation" aria-labelledby="example-title">
+  <div class="wrap">
+    <div class="example-top">
+      <div class="prose">
+        <h2 id="example-title">Simulation</h2>
+        <p><span class="obj-a">HODOYOSHI-3</span> and <span class="obj-b">GAOFEN-12 01</span> were predicted to cross about 1 km apart. The circle zooms in as they get close. Drag the globe to see the pass from another side.</p>
+        <p>The same pass is also modeled in the app Satellite Orbit Simulator Nova.</p>
+        <p><a class="button quiet" href="model/index.html">Open the Nova simulation</a></p>
+      </div>
+      <figure class="scope">
+        <canvas id="pair-globe" tabindex="0" role="img" aria-label="Earth with the paths of the two satellites. Drag or use the arrow keys to turn it."></canvas>
+        <div class="lens">
+          <canvas id="scope" role="img" aria-label="Close-up around HODOYOSHI-3. GAOFEN-12 01 moves in as the two approach."></canvas>
+          <p class="small muted num"><span class="scale" id="scale" aria-hidden="true"></span><span id="scale-text"></span></p>
+        </div>
+      </figure>
+    </div>
+    <p class="graph-note">The graph shows how far apart the two satellites are, from before they meet until after. The lowest point is the moment they are closest. Drag along the line to move them.</p>
+    <div class="encounter">
+      <div class="readout">
+        <p><span class="small muted">Separation</span><output id="sep" class="num" for="time">&nbsp;</output></p>
+        <p><span class="small muted">Time</span><output id="when" class="num" for="time">&nbsp;</output></p>
+        <p><span class="small muted">Risk by distance</span><output id="flag" for="time">&nbsp;</output></p>
+        <button class="button quiet" id="replay" type="button">Replay approach</button>
+      </div>
+      <div class="trace" id="trace">
+        <svg id="trace-svg" aria-hidden="true"></svg>
+        <label class="visually-hidden" for="time">Time relative to closest approach</label>
+        <input id="time" type="range" min="-1000" max="1000" step="1" value="0">
+      </div>
+    </div>
+    <noscript><p class="note">The pictures on this page need JavaScript. The text works without it.</p></noscript>
+  </div>
+</section>
+
+<section class="section" id="questions" aria-labelledby="questions-title">
+  <div class="wrap split">
+    <h2 id="questions-title">Questions and answers</h2>
+    <div class="qa">
+      <details id="question-1"><summary>What do High and Low mean?</summary><p>High is a predicted distance under 5 km. Low is 5 to 50 km. Both describe distance, not the chance of a collision.</p></details>
+      <details id="question-2"><summary>Why does the search use SGP4?</summary><p>Public orbit data is made for SGP4, so it follows real satellites more closely than a simpler model.</p></details>
+      <details id="question-3"><summary>Where does the data come from?</summary><p>From <a href="https://celestrak.org/">CelesTrak</a>. The tool shows when its copy was downloaded.</p></details>
+      <details id="question-4"><summary>Can I use my own data?</summary><p>Yes. The screening tool accepts a TLE file, or the orbit values of one satellite.</p></details>
+      <details id="question-5"><summary>Can I use this for real decisions?</summary><p>This website is for research and education. Satellite operators should use official data for real decisions.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <h2 id="about-title">About me</h2>
+    <div class="prose">
+      <p class="statement">I’m Ehaab, an aspiring aerospace engineer who has been worried about space debris for an excessively long time.</p>
+      <p>Every satellite we launch shares the space around Earth with thousands of others, and with the debris left behind by past missions. I started Project Near Miss to understand how close these objects come to each other, and to make that easy for anyone to see.</p>
+      <p>My vision: a space where close passes are spotted early, so that satellites stay safe and orbit stays usable for the people who come after us.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="stages/js/coastlines.js"></script>
+<script src="assets/glow.js"></script>
+<script src="assets/earth.js"></script>
+<script src="assets/earth-colors.js" async></script>
+<script src="stages/js/globe.js"></script>
+<script src="model/model-data.js"></script>
+<script src="assets/home-data.js"></script>
+<script src="assets/landing.js"></script>
+<script src="assets/explore.js"></script>
+<script src="assets/wire.js"></script>
+<script src="assets/sky.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

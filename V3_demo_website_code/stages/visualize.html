@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualize | Project Near Miss</title>
+<meta name="description" content="How the orbits and close approaches are drawn.">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="stages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head at-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#project" aria-current="page">Project</a>
+      <a href="../data/index.html">Sample results</a>
+      <a href="../map/index.html">Satellite map</a>
+      <a href="../model/index.html">Simulation</a>
+      <a href="../index.html#questions">Q&amp;A</a>
+      <a href="../index.html#about">About me</a>
+      <a class="button" href="../screen/index.html">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+<nav class="stage-nav" aria-label="Code stages"><div class="wrap"><ol><li><a href="parse.html">1. Parse</a></li><li><a href="convert.html">2. Convert</a></li><li><a href="filter.html">3. Filter</a></li><li><a href="propagate.html">4. Propagate</a></li><li><a href="detect.html">5. Detect</a></li><li><a href="visualize.html" aria-current="page">6. Visualize</a></li></ol></div></nav>
+
+<main id="main">
+<div class="wrap stage-head">
+  <div><h1>Visualize</h1><p class="lede">Draw the orbits around Earth, to show where and when the two satellites come closest.</p></div>
+  <div class="follow" id="follow"><p><span class="obj-a" id="follow-name"></span></p><p class="muted" id="follow-note"></p><p class="row"><a class="carry" href="parse.html">Choose another satellite</a><button class="button quiet" type="button" id="follow-reset" hidden>Reset to the values from Parse</button></p></div>
+</div>
+<section class="demo" aria-label="Interactive orbit viewer"><div class="wrap">
+  <noscript><p class="note">This demo needs JavaScript. The rest of the page works without it.</p></noscript>
+  <div class="side">
+    <canvas class="globe" id="globe" role="img" aria-label="The satellites moving around Earth. Drag or use the arrow keys to turn the view."></canvas>
+    <div class="controls">
+      <div><p><span class="obj-a" id="p-a"></span> and <span class="obj-b" id="p-b"></span></p><p class="verdict num" id="dist"></p><p class="muted" id="dist-note"></p></div>
+      <div class="row" id="go"></div>
+      <div class="slider"><label for="time">Time</label><output id="o-time" for="time"></output><input id="time" type="range" min="0" max="604800" step="10" value="0"></div>
+      <div class="row"><button class="button" type="button" id="play">Play</button></div>
+      <div class="field"><label for="speed">Playback speed</label><select id="speed"><option value="10">10 times real time</option><option value="300" selected>5 minutes per second</option><option value="3600">1 hour per second</option></select></div>
+      <label class="check"><input type="checkbox" id="all"> Zoom out to include the high orbits</label>
+      <details class="change"><summary>Change this satellite’s orbit</summary><div class="controls" id="orbit-values" data-ids="up e inc raan arg M"></div><p class="small muted">Changes carry on to the next steps. Reset, at the top of the page, brings back the values from Parse.</p></details>
+    </div>
+  </div>
+  <p class="small muted demo-note">The satellites called Demo are invented for illustration<span class="if-own">, and their epochs are moved to match your TLE</span>. <span class="if-test">The test object is invented too. It is placed to pass about 3 km from <span class="sat-name"></span>, so there is a close approach to look at. It is not a real warning. </span>The buttons jump to each pair’s closest approach. Markers are far larger than real satellites, so two that touch on screen can still be many kilometers apart. <span class="if-own">These steps use a simpler model than the screening tool, which uses SGP4. To look for real close approaches, use the <a href="../screen/index.html">screening tool</a>.</span></p>
+</div></section>
+<section class="section"><div class="wrap explain">
+  <div class="flow measure">
+    <h2>What is drawn</h2>
+    <p>This picture follows one satellite, Demo A, through seven days as one line.</p>
+    <p>The line spreads into a wide band because J2 turns the orbit plane a little on every orbit.</p>
+    <p>The viewer above was made for this website and uses the same positions.</p>
+    
+  </div>
+  <figure><img src="img/original-plot.png" width="710" height="610" alt="A three-dimensional line plot. The path of one satellite over seven days forms a wide tilted band."><figcaption>The path of Demo A, seven days. Axes are in meters. The colors were changed to suit this page.</figcaption></figure>
+</div></section>
+</main>
+<div class="next-row"><nav class="wrap next" aria-label="Previous and next stage"><a href="detect.html">Back to detect</a><a href="../screen/index.html">Open screening tool</a></nav></div>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/coastlines.js"></script>
+<script src="../assets/glow.js"></script>
+<script src="../assets/earth.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/visualize.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

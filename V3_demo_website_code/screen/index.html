@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening tool, Project Near Miss</title>
+<meta name="description" content="Type a satellite's name and see which objects will pass close to it.">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head compact at-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#project">Project</a>
+      <a href="../data/index.html">Sample results</a>
+      <a href="../map/index.html">Satellite map</a>
+      <a href="../model/index.html">Simulation</a>
+      <a href="../index.html#questions">Q&amp;A</a>
+      <a href="../index.html#about">About me</a>
+      <a class="button" href="../screen/index.html" aria-current="page">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap tool">
+  <div class="tool-head">
+    <h1>Find what passes close to a satellite</h1>
+    <p class="muted">Type a satellite's name to see which objects will come near it in the coming days.</p>
+  </div>
+
+  <div id="offline" class="note" hidden>
+    <p>The live search needs the online version of this website. The example below works here.</p>
+  </div>
+
+  <canvas class="bubble" data-wire="bubble" role="img" aria-label="Line drawing of a satellite inside a sphere, with objects passing through it"></canvas>
+  <form id="setup" class="setup" autocomplete="off">
+    <div class="search-row">
+      <div class="combo">
+        <label for="sat">Satellite name or catalog number</label>
+        <input type="search" id="sat" role="combobox" aria-expanded="false" aria-controls="sat-list" aria-autocomplete="list" placeholder="For example, Landsat 9" spellcheck="false">
+        <div id="sat-pop" class="combo-pop" hidden>
+          <ul id="sat-list" role="listbox" aria-label="Satellites"></ul>
+          <p id="sat-more" class="small muted"></p>
+        </div>
+      </div>
+      <button type="submit" class="button" id="run">Find close passes</button>
+    </div>
+    <p id="sat-status" class="small muted" role="status" hidden></p>
+    <p id="sat-error" class="small field-error" role="alert" hidden></p>
+    <p id="run-error" class="small field-error" role="alert" hidden></p>
+    <p class="small not-listed" id="not-listed" hidden>Not in the list? <button type="button" class="link" id="lookup" hidden></button> <button type="button" class="link" id="enter">Enter its data yourself</button></p>
+    <p id="sat-facts" class="small muted" hidden></p>
+    <p class="example-line">New to this? <button type="button" class="link" id="use-example">See a real example</button></p>
+
+    <details id="options" class="more">
+      <summary>More options</summary>
+      <div class="options">
+        <div id="drop" class="setup-file">
+          <h2 class="option-title">Compare it with</h2>
+          <p id="file-name" class="file-name">The CelesTrak catalog</p>
+          <p id="file-count" class="small muted">Fetched when you type a name.</p>
+          <p id="file-problem" class="small note" hidden></p>
+          <details id="rejected" class="small" hidden><summary></summary><ul></ul></details>
+          <p id="file-error" class="small field-error" role="alert" hidden></p>
+          <div class="sources">
+            <button type="button" class="link" id="use-celestrak" hidden>Use the CelesTrak catalog</button>
+            <button type="button" class="link" id="use-spacetrack">Use Space-Track with your login</button>
+            <label class="link" id="choose"><input type="file" id="file" class="visually-hidden" accept=".txt,.tle,.3le,.csv,.json">Use my own TLE file</label>
+          </div>
+          <p id="file-privacy" class="small muted" hidden>Your file, up to 10 MB, is sent to this website's server to be compared. It is kept in memory only and dropped after a while.</p>
+        </div>
+        <div>
+          <h2 class="option-title">Time to check</h2>
+          <div class="time-fields">
+            <div class="field"><label for="start">Start (UTC)</label><input type="datetime-local" id="start" step="60"></div>
+            <div class="field"><label for="days">Length</label>
+              <select id="days"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="5">5 days</option><option value="7" selected>7 days</option></select></div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </form>
+
+  <div id="progress" class="progress" hidden>
+    <p id="progress-text" role="status"></p>
+    <progress id="progress-bar" max="1"></progress>
+    <button type="button" class="link" id="stop">Stop</button>
+  </div>
+
+  <section id="results" hidden aria-labelledby="result-title">
+    <div class="result-head">
+      <p id="example-tag" class="example-tag" hidden>Example from 2009, not a current prediction</p>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-sub" class="lede"></p>
+      <p id="label-note" class="muted">High risk is a pass closer than 5 km. It describes distance, not the chance of a collision.</p>
+      <p id="age-note" class="note small" hidden></p>
+    </div>
+
+    <figure class="plate" id="chart">
+      <canvas id="overview" tabindex="0" role="img" aria-label=""></canvas>
+      <div id="tip" class="tip" hidden></div>
+      <figcaption class="small muted" id="chart-note"></figcaption>
+    </figure>
+
+    <div class="split">
+      <div class="list">
+        <div class="table-scroll">
+          <table class="table approaches">
+            <caption class="visually-hidden">Close passes, nearest first</caption>
+            <thead><tr><th scope="col">Object</th><th scope="col">Closest at (UTC)</th><th scope="col" class="right">Distance</th><th scope="col">Risk</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="no-rows" class="empty" hidden></p>
+        <button type="button" class="button quiet" id="more" hidden></button>
+        <p id="source-limit" class="small muted"></p>
+      </div>
+
+      <aside class="detail panel" id="detail" aria-labelledby="detail-title" hidden>
+        <h3 id="detail-title" tabindex="-1"></h3>
+        <p id="detail-time"></p>
+        <figure>
+          <figcaption class="small muted">Both orbits at that moment. Drag to turn.</figcaption>
+          <canvas id="orbit" tabindex="0" role="img" aria-label=""></canvas>
+        </figure>
+        <figure>
+          <figcaption class="small muted">Distance between the two, in km</figcaption>
+          <canvas id="pair" role="img" aria-label=""></canvas>
+        </figure>
+        <details class="more"><summary>More numbers</summary><dl id="detail-facts" class="facts"></dl></details>
+        <button type="button" class="link back" id="back">Back to the list</button>
+      </aside>
+    </div>
+
+    <details id="settings" class="more">
+      <summary>Change the distances, sort or download</summary>
+      <div class="threshold">
+        <label for="limit">Show passes closer than</label>
+        <input type="range" id="limit" min="0" max="1000" step="1">
+        <span class="limit-box"><input type="number" id="limit-km" min="0.5" max="100" step="0.5" aria-label="Show passes closer than, in kilometers"> km</span>
+        <span class="limit-box risk-box"><label for="risk-km">High risk below</label> <input type="number" id="risk-km" min="0.1" max="100" step="0.5" value="5"> km</span>
+        <label class="check"><input type="checkbox" id="closest" checked> Only the closest pass of each object</label>
+      </div>
+      <div class="list-tools">
+        <div class="field"><label for="sort">Sort by</label>
+          <select id="sort"><option value="miss">Closest first</option><option value="t">Soonest first</option><option value="speed">Fastest first</option></select></div>
+        <div class="field"><label for="find">Show only this object</label><input type="search" id="find" placeholder="Name or number"></div>
+        <button type="button" class="button quiet" id="csv">Download CSV</button>
+      </div>
+    </details>
+
+    <details id="meaning" class="more">
+      <summary>How this was worked out</summary>
+      <div class="flow">
+        <p id="risk-rule"></p>
+        <p>Public orbit data is often off by a kilometer or so when new, and by 10 km or more after a week. Treat a close pass as a reason to look again with better data.</p>
+        <p id="method-line"></p>
+        <p>“Last seen” is the date of a satellite's orbit data. Positions are calculated from that data, not observed.</p>
+      </div>
+    </details>
+
+    <details id="together" class="more together" hidden><summary></summary><p class="small muted">These stay almost still next to the satellite, such as docked spacecraft or parts of the same station. They are left out of the list.</p><ul></ul></details>
+  </section>
+</main>
+
+<dialog id="enter-box" aria-labelledby="enter-title">
+  <form id="enter-form" class="flow" novalidate autocomplete="off">
+    <h2 id="enter-title">Enter a satellite's data</h2>
+    <div class="ways" role="group" aria-label="Kind of data">
+      <label><input type="radio" name="way" value="tle" checked> Paste its TLE</label>
+      <label><input type="radio" name="way" value="elements"> Type its orbital elements</label>
+    </div>
+    <div id="way-tle" class="field"><label for="tle">Two lines, with the name above them if you have it</label><textarea id="tle" rows="4" spellcheck="false" wrap="off"></textarea></div>
+    <div id="way-elements" hidden>
+      <div class="element-fields">
+        <div class="field wide"><label for="e-name">Name</label><input type="text" id="e-name"></div>
+        <div class="field wide"><label for="e-epoch">Last seen, date and time of the data (UTC)</label><input type="datetime-local" id="e-epoch" step="1"></div>
+        <div class="field"><label for="e-inclination">Inclination, degrees</label><input type="text" inputmode="decimal" id="e-inclination"></div>
+        <div class="field"><label for="e-raan">Right ascension of node, degrees</label><input type="text" inputmode="decimal" id="e-raan"></div>
+        <div class="field"><label for="e-eccentricity">Eccentricity, 0 to 1</label><input type="text" inputmode="decimal" id="e-eccentricity"></div>
+        <div class="field"><label for="e-argumentOfPerigee">Argument of perigee, degrees</label><input type="text" inputmode="decimal" id="e-argumentOfPerigee"></div>
+        <div class="field"><label for="e-meanAnomaly">Mean anomaly, degrees</label><input type="text" inputmode="decimal" id="e-meanAnomaly"></div>
+        <div class="field"><label for="e-meanMotion">Mean motion, turns per day</label><input type="text" inputmode="decimal" id="e-meanMotion"></div>
+      </div>
+      <p class="small muted">Use mean elements like those in a TLE. Elements taken from a single position and velocity give wrong distances.</p>
+    </div>
+    <p id="enter-error" class="small field-error" role="alert" hidden></p>
+    <div class="row"><button type="submit" class="button">Use this satellite</button><button type="button" class="button quiet" id="enter-cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="login-box" aria-labelledby="login-title">
+  <form id="login-form" class="flow" novalidate autocomplete="off">
+    <h2 id="login-title">Use Space-Track</h2>
+    <p>Space-Track gives its catalog only to people with an account, which is free at space-track.org. Your login goes from this computer to Space-Track to get the catalog. It is not saved. The catalog itself is kept on this computer for a few hours, so you don't have to log in for every search.</p>
+    <div class="field"><label for="login-name">Username</label><input type="text" id="login-name" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="login-password">Password</label><input type="password" id="login-password" autocomplete="off"></div>
+    <p id="login-error" class="small field-error" role="alert" hidden></p>
+    <div class="row"><button type="submit" class="button" id="login-go">Get the catalog</button><button type="button" class="button quiet" id="login-cancel">Cancel</button></div>
+  </form>
+</dialog>
+<script src="../stages/js/coastlines.js"></script>
+<script src="../assets/glow.js"></script>
+<script src="../assets/earth.js"></script>
+<script src="example_run.js"></script>
+<script src="../assets/wire.js"></script>
+<script src="screen.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert | Project Near Miss</title>
+<meta name="description" content="How orbital elements become a position and a velocity.">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="stages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head at-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#project" aria-current="page">Project</a>
+      <a href="../data/index.html">Sample results</a>
+      <a href="../map/index.html">Satellite map</a>
+      <a href="../model/index.html">Simulation</a>
+      <a href="../index.html#questions">Q&amp;A</a>
+      <a href="../index.html#about">About me</a>
+      <a class="button" href="../screen/index.html">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+<nav class="stage-nav" aria-label="Code stages"><div class="wrap"><ol><li><a href="parse.html">1. Parse</a></li><li><a href="convert.html" aria-current="page">2. Convert</a></li><li><a href="filter.html">3. Filter</a></li><li><a href="propagate.html">4. Propagate</a></li><li><a href="detect.html">5. Detect</a></li><li><a href="visualize.html">6. Visualize</a></li></ol></div></nav>
+
+<main id="main">
+<div class="wrap stage-head">
+  <div><h1>Convert</h1><p class="lede">Turn those six numbers into the satellite’s position and velocity at the epoch, in a frame that does not turn with Earth.</p></div>
+  <div class="follow" id="follow"><p><span class="obj-a" id="follow-name"></span></p><p class="muted" id="follow-note"></p><p class="row"><a class="carry" href="parse.html">Choose another satellite</a><button class="button quiet" type="button" id="follow-reset" hidden>Reset to the values from Parse</button></p></div>
+</div>
+<section class="demo" aria-label="Interactive orbit converter"><div class="wrap">
+  <noscript><p class="note">This demo needs JavaScript. The rest of the page works without it.</p></noscript>
+  <div class="two">
+    <figure><svg class="chart" id="plane" role="img" aria-label="The orbit seen from above its own plane, with the mean anomaly and the true anomaly marked"></svg><figcaption class="small muted">In the orbit’s own plane. The hollow marker moves at a steady pace. The blue marker is where the satellite really is. On a nearly round orbit the two are almost in the same place.</figcaption></figure>
+    <figure><canvas class="globe short" id="globe" role="img" aria-label="The same orbit in space around Earth. Drag or use the arrow keys to turn the view."></canvas><figcaption class="small muted">The same orbit turned into place around Earth. Drag to turn the view.</figcaption></figure>
+  </div>
+  <div class="two" style="margin-top:2rem">
+    <div>
+      <div class="controls" id="orbit-values" data-ids="M e inc raan arg"></div>
+      <p class="small muted" style="margin-top:1rem">Changes carry on to the next steps. Reset, at the top of the page, brings back the values from Parse.</p>
+    </div>
+    <dl class="values" id="out"></dl>
+  </div>
+  <p class="small muted demo-note">The semi-major axis is <span class="num" id="axis"></span> km. The satellites called Demo are invented for illustration.</p>
+</div></section>
+<section class="section"><div class="wrap explain">
+  <div class="flow measure">
+    <h2>First, find the satellite on its ellipse</h2>
+    <p>A TLE gives the mean anomaly <span class="math"><i>M</i></span>, which says how much of the orbit’s time has passed. Satellites speed up near Earth and slow down far from it, so equal times are not equal angles. Kepler’s equation makes the correction, through an in-between angle <span class="math"><i>E</i></span>.</p>
+    <p class="eq math"><i>M</i> = <i>E</i> − <i>e</i> sin <i>E</i></p>
+    <p>No simple formula gives <span class="math"><i>E</i></span>, so the calculation guesses and corrects until it fits. This is Newton’s method. For the sliders above, the guesses are:</p>
+    <ol class="num" id="newton"></ol>
+    <p>From <span class="math"><i>E</i></span> comes the true anomaly <span class="math"><i>ν</i></span>, the real angle between perigee and the satellite, and then the distance from Earth’s center.</p>
+    <h3>Then turn the ellipse into place</h3>
+    <p>So far the orbit lies flat. Three rotations, combined into one matrix, turn it into place around Earth.</p>
+  </div>
+  <div class="flow sticky"></div>
+</div></section>
+</main>
+<div class="next-row"><nav class="wrap next" aria-label="Previous and next stage"><a href="parse.html">Back to parse</a><a href="filter.html">Continue to filter</a></nav></div>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/coastlines.js"></script>
+<script src="../assets/glow.js"></script>
+<script src="../assets/earth.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/convert.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

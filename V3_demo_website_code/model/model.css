@@ -1,0 +1,137 @@
+.model-head {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem) 1.5rem;
+}
+.model-head .lede {
+  margin-top: 1rem;
+}
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line-strong);
+  margin-bottom: 1rem;
+}
+.switch button {
+  font: inherit;
+  color: var(--emulsion);
+  background: var(--sheet);
+  border: 0;
+  padding: 0.6rem 1.1rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.switch button + button {
+  border-left: 1px solid var(--line-strong);
+}
+.switch button[aria-pressed="true"] {
+  background: var(--emulsion);
+  color: var(--sheet);
+}
+.switch button:focus-visible {
+  outline: 3px solid var(--emulsion);
+  outline-offset: 2px;
+}
+.stagebox {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+}
+#globe {
+  width: 100%;
+  height: clamp(18rem, 38vw, 29rem);
+  display: block;
+}
+.reading {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.verdict {
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+.values {
+  display: grid;
+  gap: 0;
+}
+.values div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+}
+.values dt {
+  color: var(--muted);
+}
+.values dd {
+  text-align: right;
+  white-space: nowrap;
+}
+#closeup {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+#closeup text {
+  font: 14px var(--sans);
+  fill: var(--emulsion);
+}
+#close[hidden] {
+  display: none;
+}
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0 0.5rem;
+}
+.transport input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  accent-color: var(--emulsion);
+  height: 2.75rem;
+}
+#play {
+  min-width: 6rem;
+}
+@media (max-width: 800px) {
+  .stagebox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #globe {
+    height: 88vw;
+    max-height: 30rem;
+  }
+}
+@media (max-width: 480px) {
+  .switch {
+    display: flex;
+  }
+  .switch button {
+    flex: 1;
+    padding: 0.6rem 0.4rem;
+  }
+}
+.nova {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: 1.5rem;
+}
+.nova img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.nova figcaption {
+  margin-top: 0.6rem;
+}
+@media (max-width: 640px) {
+  .nova {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parse | Project Near Miss</title>
+<meta name="description" content="How to read a two-line element set.">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="stages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head at-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#project" aria-current="page">Project</a>
+      <a href="../data/index.html">Sample results</a>
+      <a href="../map/index.html">Satellite map</a>
+      <a href="../model/index.html">Simulation</a>
+      <a href="../index.html#questions">Q&amp;A</a>
+      <a href="../index.html#about">About me</a>
+      <a class="button" href="../screen/index.html">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+<nav class="stage-nav" aria-label="Code stages"><div class="wrap"><ol><li><a href="parse.html" aria-current="page">1. Parse</a></li><li><a href="convert.html">2. Convert</a></li><li><a href="filter.html">3. Filter</a></li><li><a href="propagate.html">4. Propagate</a></li><li><a href="detect.html">5. Detect</a></li><li><a href="visualize.html">6. Visualize</a></li></ol></div></nav>
+
+<main id="main">
+<div class="wrap stage-head">
+  <div><h1>Parse</h1><p class="lede">Read the epoch and the six numbers that define an orbit from a satellite’s two-line element set (TLE).</p></div>
+</div>
+<section class="demo" aria-label="Interactive TLE reader"><div class="wrap">
+  <noscript><p class="note">This demo needs JavaScript. The rest of the page works without it.</p></noscript>
+  <div class="tle" id="tle" role="group" aria-label="TLE fields. Choose one to see what it means."></div>
+  <p class="small muted"><span class="key"></span>Used in the calculation &emsp;<span class="key unread"></span>Not used</p>
+  <div class="two" style="margin-top:2rem">
+    <div>
+      <div class="field-detail flow" aria-live="polite"><h2 id="f-name" style="font-size:calc(var(--step-2) * var(--titles))"></h2><p class="muted" id="f-where"></p><p id="f-text"></p><p id="f-kept"></p></div>
+      <div class="controls" style="margin-top:1.5rem">
+        <div class="field"><label for="sat">Satellite</label><select id="sat"><option value="0">Demo A, low orbit</option><option value="1" selected>Demo B, near-polar orbit</option><option value="2">Demo C, low orbit</option><option value="3">Demo D, close to Demo C</option><option value="4">Demo E, stretched orbit</option><option value="5">Demo F, geostationary</option></select></div>
+        <div class="field"><label for="tle-input">Edit the text, or paste your own TLE</label><textarea class="tle-input" id="tle-input" spellcheck="false" autocomplete="off" aria-describedby="error-text"></textarea></div>
+        <div class="row"><button class="button quiet" type="button" id="b-num">Change one catalog number</button><button class="button quiet" type="button" id="b-name">Remove line 2</button><button class="button quiet" type="button" id="b-reset">Reset</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="note error" id="error" role="status" hidden><p>This text can’t be read:</p><p id="error-text"></p></div>
+      <div id="result"><h3>The values it gives</h3><dl class="values" id="values" style="margin-top:.5rem"></dl></div>
+      <p style="margin-top:1.5rem"><a class="button carry" id="go" href="convert.html">Continue to Convert</a></p>
+      <p class="small muted" style="margin-top:.75rem">The same satellite goes through all six steps with these values filled in. You can change them on any later step.</p>
+    </div>
+  </div>
+  <p class="small muted demo-note">The satellites called Demo are invented for illustration. A TLE you paste stays in your browser and is not sent anywhere.</p>
+</div></section>
+<section class="section"><div class="wrap explain">
+  <div class="flow measure">
+    <h2>Every value has a fixed place</h2>
+    <p>A two-line element set, or TLE, comes from the era of punched cards. There are no commas or labels. Each value is found by its place in the line.</p>
+    <h3>From orbits per day to orbit size</h3>
+    <p>The file gives the mean motion <span class="math"><i>n</i></span>, which is how many orbits the object completes in a day. Kepler’s third law turns that into the semi-major axis <span class="math"><i>a</i></span>: the faster the object goes around, the smaller its orbit.</p>
+    <p class="eq math"><i>a</i> = (<i>μ</i> / <i>n</i><sup>2</sup>)<sup>1/3</sup></p>
+    <p>Here <span class="math"><i>μ</i></span> is the strength of Earth’s gravity, and <span class="math"><i>n</i></span> is in radians per second.</p>
+  </div>
+  
+</div></section>
+</main>
+<div class="next-row"><nav class="wrap next" aria-label="Previous and next stage"><a href="index.html">All six stages</a><a href="convert.html">Continue to convert</a></nav></div>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/parse.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

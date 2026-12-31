@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample results: Project Near Miss</title>
+<meta name="description" content="A real example: six satellites run through the Python code in Spyder.">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="data.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head at-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M2 25C10 22 22 14 29 4" stroke="#1d44c4" stroke-width="1.75"/><path d="M3 7c9 2 19 9 26 20" stroke="#b8213f" stroke-width="1.75"/><circle cx="13.2" cy="19.4" r="3" fill="#1d44c4"/><path d="M19.6 11.9l3.1 3.1-3.1 3.1-3.1-3.1z" fill="#b8213f"/></svg>
+      Project Near Miss
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#project">Project</a>
+      <a href="../data/index.html" aria-current="page">Sample results</a>
+      <a href="../map/index.html">Satellite map</a>
+      <a href="../model/index.html">Simulation</a>
+      <a href="../index.html#questions">Q&amp;A</a>
+      <a href="../index.html#about">About me</a>
+      <a class="button" href="../screen/index.html">Open screening tool</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap opening flow">
+  <h1>Sample results</h1>
+  <p class="lede">Six real satellites, run through my Python code in Spyder. The pictures are screenshots of Spyder, with nothing redrawn.</p>
+</div>
+
+<section class="section part"><div class="wrap">
+  <div class="part-text">
+    <h2 id="data">The sample data</h2>
+    <div class="flow">
+      <p>The code reads a text file. Each satellite takes three lines: its name, then two lines of orbit values. <a href="../index.html#tle">How the TLE format works</a></p>
+      <p class="wide">The file is on the left. On the right are the values the code keeps in memory, and below them what it prints: how many satellites it read, and how many days it moves each one forward.</p>
+    </div>
+  </div>
+  <figure class="shot"><a href="spyder-data.png"><picture><source srcset="spyder-data-small.png" media="(max-width: 40rem)"><img src="spyder-data.png" width="2880" height="1252" alt="Spyder with the six satellite sample file open on the left, the variables of the code at the top right and its printed output at the bottom right."></picture></a><figcaption class="small muted">Spyder after the run. Orbit data from CelesTrak, 24 December 2026.</figcaption></figure>
+</div></section>
+
+<section class="section part"><div class="wrap side">
+  <div class="flow">
+    <h2 id="pairs">Which pairs to compare</h2>
+    <p>Each row and each column is one satellite, in the order of the file.</p>
+    <p>A blue 1 means the two altitude ranges come within 50 km, so the code compares that pair. A red 0 means it skips the pair.</p>
+    <p class="muted">Spyder colors by the size of the number, and the lowest is red. In this table red does not mean danger.</p>
+    <ol class="names num" start="0"><li>HODOYOSHI-3</li><li>TERRASAR-X</li><li>PLEIADES 1A</li><li>GAOFEN-12 01</li><li>TANDEM-X</li><li>LANDSAT 9</li></ol>
+  </div>
+  <figure class="shot"><a href="spyder-matrix.png"><picture><source srcset="spyder-matrix-small.png" media="(max-width: 40rem)"><img src="spyder-matrix.png" width="1224" height="398" alt="Conjunction_matrix in Spyder, six rows by six columns. The cells for pairs 0 and 3, 1 and 4, and 2 and 5 hold 1 and are blue. All others hold 0 and are red."></picture></a><figcaption class="small muted">Conjunction_matrix, opened in Spyder.</figcaption></figure>
+</div></section>
+
+<section class="section part"><div class="wrap side">
+  <div class="flow">
+    <h2 id="high-risk">The high risk pair</h2>
+    <p>The code follows each blue pair for seven days. A pair that comes closer than 5 km goes on the high_risk list.</p>
+    <p>Here that is satellites 1 and 4 (counting from 0), <span class="obj-a">TERRASAR-X</span> and <span class="obj-b">TANDEM-X</span>. They fly side by side on purpose, so the code is right to find them, but it is not a surprise.</p>
+  </div>
+  <div class="stack">
+    <figure class="shot"><a href="spyder-high-risk.png"><picture><source srcset="spyder-high-risk-small.png" media="(max-width: 40rem)"><img src="spyder-high-risk.png" width="1224" height="98" alt="The high_risk list in Spyder. It has one entry, the pair 1 and 4."></picture></a><figcaption class="small muted">high_risk, opened in Spyder. The color only marks the value as a list.</figcaption></figure>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="The same result with satellite names"><table class="table"><caption class="small muted">The same result with names, written out from the two tables above.</caption><thead><tr><th scope="col">Pair compared</th><th scope="col">Result</th></tr></thead><tbody><tr><td>TERRASAR-X and TANDEM-X</td><td class="high">High risk</td></tr><tr><td>HODOYOSHI-3 and GAOFEN-12 01</td><td>Not flagged</td></tr><tr><td>PLEIADES 1A and LANDSAT 9</td><td>Not flagged</td></tr></tbody></table></div>
+    <figure><canvas id="globe" role="img" aria-label="Earth with the orbits of the six satellites. Drag or use the arrow keys to turn it."></canvas><figcaption class="small muted">The six orbits. The two satellites of the high risk pair share nearly the same path, so one line is dashed.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="section part"><div class="wrap side">
+  <div class="flow">
+    <h2 id="levels">High and low</h2>
+    <p>The live search checks one satellite against many and gives every pass a distance and a level. High is closer than 5 km. Low is 5 to 50 km.</p>
+    <p>These are the 12 closest passes to LANDSAT 9 in one week, with distances in km. Here red does mark the closest pass, because it has the smallest number.</p>
+    <p class="muted">The live search uses SGP4, the standard model for TLE data. It also finds HODOYOSHI-3 and GAOFEN-12 01 about 1 km apart, a pair that is not flagged above.</p>
+    <p class="muted">The levels compare distances only. They are not a collision probability, and low does not mean safe.</p>
+  </div>
+  <figure class="shot"><a href="spyder-levels.png"><picture><source srcset="spyder-levels-small.png" media="(max-width: 40rem)"><img src="spyder-levels.png" width="1412" height="758" alt="A table in Spyder of the 12 closest passes to LANDSAT 9. The distance column runs from red at 0.8 km to blue at 8.5 km. The first five passes are high and the rest are low."></picture></a><figcaption class="small muted">Results of the live search with SGP4, opened as a table in Spyder with one extra line in the console.</figcaption></figure>
+</div></section>
+
+<section class="section part"><div class="wrap flow">
+  <h2 id="try">Try it yourself</h2>
+  <p class="measure">Save the sample file next to the code as TLE_values.txt and run the code in Spyder. The Excel workbook has every value and the full results.</p>
+  <p class="links"><a class="button" href="six_satellites_tle.txt" download="TLE_values.txt">Download the sample file</a><a class="button quiet" href="near-miss-sample-data.xlsx" download>Download the Excel workbook</a></p>
+</div></section>
+</main>
+<script src="../stages/js/coastlines.js"></script>
+<script src="../assets/glow.js"></script>
+<script src="../assets/earth.js"></script>
+<script src="../stages/js/globe.js"></script>
+<script src="results.js"></script>
+<script src="data.js"></script>
+<script src="../assets/sky.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
